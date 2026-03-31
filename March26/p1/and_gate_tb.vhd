@@ -1,0 +1,34 @@
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity and_gate_tb is
+end and_gate_tb;
+
+architecture beh of and_gate_tb is
+    signal a : std_logic := '0';
+    signal b : std_logic := '0';
+    signal y : std_logic;
+
+begin
+    stimulus: process
+    begin
+        a <= '0';
+        b <= '0';
+        wait for 10 ns;
+        a <= '0';
+        b <= '1';
+        wait for 10 ns;
+        a <= '1';
+        b <= '0';
+        wait for 10 ns;
+        a <= '1';
+        b <= '1';
+        wait for 10 ns;
+    end process;
+    uut: entity work.and_gate
+        port map (
+            a => a,
+            b => b,
+            y => y
+        );
+end beh;
