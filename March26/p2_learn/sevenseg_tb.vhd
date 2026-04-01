@@ -28,7 +28,7 @@ begin
         bcd <= "0111"; wait for 20 ns;
         bcd <= "1000"; wait for 20 ns;
         bcd <= "1001"; wait for 20 ns;
-        bcd <= "1010"; wait; -- test default case
+        bcd <= "1010"; wait for 20 ns; -- test default case
         -- test enable signal
         en <= '0'; bcd <= "0001"; wait for 20 ns;
         en <= '1'; bcd <= "0001"; wait for 20 ns;
